@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Bagas Putra Herdiyansyah | UI/UX Designer & Front-End Dev</title>
+  <!-- Google Fonts + Font Awesome CDN -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0A192F;  /* navy gelap modern */
+      color: #e6f1ff;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* custom scroll */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #112240;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #64FFDA;
+      border-radius: 6px;
+    }
+
+    /* container umum */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* navbar */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(10, 25, 47, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(100, 255, 218, 0.1);
+      transition: all 0.3s ease;
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #64FFDA 0%, #e6f1ff 80%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: #ccd6f6;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: #64FFDA;
+    }
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: #64FFDA;
+    }
+
+    /* bagian umum */
+    section {
+      padding: 100px 0 80px;
+      border-bottom: 1px solid rgba(100, 255, 218, 0.08);
+    }
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 48px;
+      display: inline-block;
+      position: relative;
+      letter-spacing: -0.3px;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 60px;
+      height: 3px;
+      background: #64FFDA;
+      border-radius: 2px;
+    }
+
+    /* hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 80px;
+    }
+    .hero-content {
+      max-width: 800px;
+    }
+    .hero-greeting {
+      color: #64FFDA;
+      font-weight: 500;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+      font-size: 1rem;
+    }
+    .hero-content h1 {
+      font-size: 3.8rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+    .hero-sub {
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: #8892b0;
+      margin-bottom: 24px;
+    }
+    .hero-bio {
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin-bottom: 32px;
+      color: #a8b2d1;
+    }
+    .btn-group {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .btn-primary, .btn-outline {
+      display: inline-block;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .btn-primary {
+      background: #64FFDA;
+      color: #0A192F;
+      border: none;
+      box-shadow: 0 4px 12px rgba(100, 255, 218, 0.2);
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      background: #72ffdf;
+      box-shadow: 0 10px 20px rgba(100, 255, 218, 0.3);
+    }
+    .btn-outline {
+      border: 1.5px solid #64FFDA;
+      color: #64FFDA;
+      background: transparent;
+    }
+    .btn-outline:hover {
+      background: rgba(100, 255, 218, 0.1);
+      transform: translateY(-3px);
+    }
+
+    /* tentang + skills */
+    .about-text p {
+      font-size: 1.08rem;
+      color: #ccd6f6;
+      margin-bottom: 30px;
+      max-width: 780px;
+    }
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .skill-badge {
+      background: #112240;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #64FFDA;
+      transition: all 0.2s;
+      border: 1px solid rgba(100, 255, 218, 0.3);
+    }
+    .skill-badge:hover {
+      transform: scale(1.02);
+      background: #1d3d6d;
+      border-color: #64FFDA;
+    }
+
+    /* portofolio grid */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 32px;
+    }
+    .portfolio-card {
+      background: #112240;
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 10px 20px -5px rgba(0,0,0,0.2);
+    }
+    .portfolio-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 20px 30px -10px rgba(0,0,0,0.4);
+    }
+    .card-img {
+      height: 200px;
+      background-size: cover;
+      background-position: center;
+      background-color: #1e2f47;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+    /* placeholder gambar abstrak modern */
+    .img-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      background: linear-gradient(145deg, #233554, #0a1f33);
+      color: #64FFDA;
+    }
+    .card-content {
+      padding: 24px;
+    }
+    .card-content h3 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    .card-content p {
+      color: #a8b2d1;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tech-tags span {
+      background: #0A192F;
+      padding: 4px 12px;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #64FFDA;
+      border: 0.5px solid #2d4a6e;
+    }
+
+    /* kontak form */
+    .contact-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 48px;
+      justify-content: space-between;
+    }
+    .contact-form {
+      flex: 1;
+      min-width: 260px;
+    }
+    .contact-info {
+      flex: 0.8;
+      min-width: 220px;
+    }
+    .form-group {
+      margin-bottom: 24px;
+    }
+    input, textarea {
+      width: 100%;
+      background: #112240;
+      border: 1px solid #233554;
+      padding: 14px 18px;
+      border-radius: 16px;
+      font-family: 'Inter', sans-serif;
+      color: #e6f1ff;
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #64FFDA;
+      box-shadow: 0 0 0 3px rgba(100, 255, 218, 0.2);
+    }
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+    .btn-submit {
+      background: #64FFDA;
+      color: #0A192F;
+      border: none;
+      padding: 12px 28px;
+      font-weight: 700;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+    .btn-submit:hover {
+      background: #4cdbbb;
+      transform: translateY(-2px);
+    }
+    .contact-info h4, .contact-form h4 {
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+      color: #64FFDA;
+    }
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .info-item i {
+      font-size: 1.4rem;
+      width: 32px;
+      color: #64FFDA;
+    }
+    .social-links {
+      display: flex;
+      gap: 20px;
+      margin-top: 28px;
+    }
+    .social-links a {
+      color: #ccd6f6;
+      font-size: 1.8rem;
+      transition: all 0.2s;
+    }
+    .social-links a:hover {
+      color: #64FFDA;
+      transform: translateY(-4px);
+    }
+
+    /* footer */
+    footer {
+      text-align: center;
+      padding: 32px 0 28px;
+      background: #07162c;
+      color: #8892b0;
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(100, 255, 218, 0.1);
+    }
+
+    /* responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background: #0A192F;
+        padding: 20px 0;
+        text-align: center;
+        gap: 1rem;
+        margin-top: 12px;
+      }
+      .nav-links.active {
+        display: flex;
+      }
+      .menu-toggle {
+        display: block;
+      }
+      .nav-container {
+        flex-wrap: wrap;
+      }
+      .hero-content h1 {
+        font-size: 2.4rem;
+      }
+      .hero-sub {
+        font-size: 1.1rem;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+      .contact-wrapper {
+        flex-direction: column;
+      }
+      .btn-group {
+        gap: 14px;
+      }
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 20px;
+      }
+      section {
+        padding: 70px 0 60px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-container">
+      <div class="logo">&lt;BagasPH/&gt;</div>
+      <div class="menu-toggle" id="mobile-menu">
+        <i class="fas fa-bars"></i>
+      </div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home">Beranda</a></li>
+        <li><a href="#about">Tentang</a></li>
+        <li><a href="#portfolio">Portofolio</a></li>
+        <li><a href="#contact">Kontak</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="container hero-content">
+        <div class="hero-greeting">Halo, saya</div>
+        <h1>Bagas Putra Herdiyansyah</h1>
+        <div class="hero-sub">UI/UX Designer & Front-End Developer</div>
+        <div class="hero-bio">"Menciptakan pengalaman digital yang intuitif dan estetis dengan kode yang bersih." — berbasis di Indonesia.</div>
+        <div class="btn-group">
+          <a href="#portfolio" class="btn-primary">Lihat Karya <i class="fas fa-arrow-down" style="margin-left: 8px;"></i></a>
+          <a href="#contact" class="btn-outline">Hubungi Saya <i class="fas fa-paper-plane"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tentang Saya -->
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">Tentang Saya</h2>
+        <div class="about-text">
+          <p>Halo! Saya Bagas Putra Herdiyansyah, seorang UI/UX Designer dan Front-End Developer yang antusias menciptakan antarmuka bermakna. Dengan latar belakang desain dan implementasi kode, saya percaya bahwa produk digital hebat lahir dari keseimbangan antara estetika, fungsionalitas, dan performa. Saat ini saya fokus membangun website interaktif, sistem desain yang scalable, dan memastikan aksesibilitas untuk semua orang. Selain coding, saya gemar mengeksplorasi tren desain terkini dan kontribusi di komunitas teknologi lokal.</p>
+        </div>
+        <div class="skills">
+          <span class="skill-badge">Figma</span>
+          <span class="skill-badge">Adobe XD</span>
+          <span class="skill-badge">HTML5</span>
+          <span class="skill-badge">CSS3</span>
+          <span class="skill-badge">JavaScript</span>
+          <span class="skill-badge">React</span>
+          <span class="skill-badge">Tailwind CSS</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portofolio Grid minimal 3 project -->
+    <section id="portfolio">
+      <div class="container">
+        <h2 class="section-title">Karya Terbaru</h2>
+        <div class="portfolio-grid">
+          <!-- Project 1 -->
+          <div class="portfolio-card">
+            <div class="card-img">
+              <div class="img-placeholder">
+                <i class="fas fa-mobile-alt fa-3x"></i>
+              </div>
+            </div>
+            <div class="card-content">
+              <h3>FintechFlow App</h3>
+              <p>Desain UI/UX lengkap dan prototype untuk aplikasi manajemen keuangan pribadi dengan fitur realtime expense tracker.</p>
+              <div class="tech-tags">
+                <span>Figma</span><span>Adobe XD</span><span>User Research</span>
+              </div>
+            </div>
+          </div>
+          <!-- Project 2 -->
+          <div class="portfolio-card">
+            <div class="card-img">
+              <div class="img-placeholder">
+                <i class="fas fa-laptop-code fa-3x"></i>
+              </div>
+            </div>
+            <div class="card-content">
+              <h3>NusaTravel Landing</h3>
+              <p>Landing page modern untuk agen perjalanan lokal dengan animasi halus serta sistem pemesanan sederhana (front-end).</p>
+              <div class="tech-tags">
+                <span>React</span><span>Tailwind</span><span>Framer Motion</span>
+              </div>
+            </div>
+          </div>
+          <!-- Project 3 -->
+          <div class="portfolio-card">
+            <div class="card-img">
+              <div class="img-placeholder">
+                <i class="fas fa-chart-line fa-3x"></i>
+              </div>
+            </div>
+            <div class="card-content">
+              <h3>Dashboard Analytics</h3>
+              <p>Platform dashboard interaktif untuk monitoring data bisnis real-time dengan dark mode dan visualisasi data.</p>
+              <div class="tech-tags">
+                <span>JavaScript</span><span>Chart.js</span><span>CSS Grid</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontak + Info -->
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">Hubungi Saya</h2>
+        <div class="contact-wrapper">
+          <div class="contact-form">
+            <h4>Kirim pesan langsung</h4>
+            <form id="contactForm" action="#" method="post">
+              <div class="form-group">
+                <input type="text" id="name" placeholder="Nama lengkap" required>
+              </div>
+              <div class="form-group">
+                <input type="email" id="email" placeholder="Alamat Email" required>
+              </div>
+              <div class="form-group">
+                <textarea id="message" placeholder="Tulis pesan Anda..." required></textarea>
+              </div>
+              <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Kirim Pesan</button>
+            </form>
+          </div>
+          <div class="contact-info">
+            <h4>Info kontak</h4>
+            <div class="info-item">
+              <i class="fas fa-envelope"></i>
+              <span>bagas@example.com</span>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>Indonesia</span>
+            </div>
+            <div class="social-links">
+              <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            </div>
+            <div style="margin-top: 28px; border-top: 1px solid #233554; padding-top: 20px;">
+              <p style="font-size: 0.85rem; color:#64FFDA;"><i class="fas fa-clock"></i> Respons cepat dalam 24 jam</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2024 Bagas Putra Herdiyansyah. All rights reserved. | Dibangun dengan <i class="fas fa-heart" style="color: #64FFDA;"></i> dan kode bersih</p>
+    </div>
+  </footer>
+
+  <!-- Script sederhana untuk mobile toggle + alert demo form -->
+  <script>
+    // Mobile navigation toggle
+    const menuToggle = document.getElementById('mobile-menu');
+    const navLinks = document.getElementById('nav-links');
+    if (menuToggle) {
+      menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+      });
+    }
+
+    // Smooth closing nav saat link diklik (opsional)
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (navLinks.classList.contains('active')) {
+          navLinks.classList.remove('active');
+        }
+      });
+    });
+
+    // Form handling (simulasi, karena statis)
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+      contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const message = document.getElementById('message').value.trim();
+        if (name === "" || email === "" || message === "") {
+          alert("Mohon lengkapi semua kolom pesan.");
+          return;
+        }
+        alert(`Terima kasih ${name}, pesan Anda telah terkirim!\nSaya akan membalas ke ${email} segera.`);
+        contactForm.reset();
+      });
+    }
+  </script>
+</body>
+</html>
